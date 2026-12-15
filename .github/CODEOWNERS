@@ -1,0 +1,6 @@
+# Everyone listed on a line must review changes to those files.
+# Later we replace @De-Git26 with teams, for example @my-org/platform-team.
+
+*                      @De-Git26
+/.github/              @De-Git26
+/environments/prod/    @De-Git26
