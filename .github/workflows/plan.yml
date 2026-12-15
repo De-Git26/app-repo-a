@@ -1,0 +1,21 @@
+name: plan
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "environments/**"
+      - ".github/workflows/**"
+
+permissions:
+  id-token: write
+  contents: read
+  pull-requests: write
+
+jobs:
+  dev:
+    uses: De-Git26/ci-workflows/.github/workflows/terraform-plan.yml@v1.0.0
+    with:
+      environment: dev
+      role_arn: ${{ vars.PLAN_ROLE_ARN_DEV }}
+      aws_region: ${{ vars.AWS_REGION }}

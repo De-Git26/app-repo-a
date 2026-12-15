@@ -1,0 +1,19 @@
+name: apply
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "environments/**"
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  dev:
+    uses: De-Git26/ci-workflows/.github/workflows/terraform-apply.yml@v1.0.0
+    with:
+      environment: dev
+      role_arn: ${{ vars.APPLY_ROLE_ARN_DEV }}
+      aws_region: ${{ vars.AWS_REGION }}
