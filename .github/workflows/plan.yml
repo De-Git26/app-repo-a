@@ -3,9 +3,6 @@ name: plan
 on:
   pull_request:
     branches: [main]
-    paths:
-      - "environments/**"
-      - ".github/workflows/**"
 
 permissions:
   id-token: write
